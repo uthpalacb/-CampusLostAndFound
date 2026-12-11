@@ -1,56 +1,45 @@
-# Welcome to your Expo app 👋
+# CampusLostAndFound
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Practical Tutorial 09 – Cloud Databases in React Native (Mobile Application Development, University of Kelaniya).
 
-## Get started
+A campus lost & found notice board built with **Expo (React Native)**, **Expo Router** and **Firebase Cloud Firestore**. Notices are stored in the cloud, so every device sees the same live feed.
 
-1. Install dependencies
+## What we built
 
-   ```bash
-   npm install
-   ```
+- **Firebase setup:** a Firebase project with a Cloud Firestore database (`lost_items` collection) and a registered Web App, connected through the Firebase modular JS SDK (works in Expo Go).
+- **Service layer (`src/services/itemService.ts`):** all Firestore CRUD in one place
+  - Create – `addItem` (`addDoc` + `serverTimestamp`)
+  - Read (real-time) – `subscribeToItems` (`onSnapshot` + `orderBy`)
+  - Update – `updateItem`, `toggleItemStatus` (`updateDoc`)
+  - Delete – `deleteItem` (`deleteDoc`)
+- **UI (`src/app/index.tsx`):** fixed header with live Lost/Found counters and All/Lost/Found filter chips, a scrollable real-time `FlatList`, one-tap status toggle, edit and delete (with confirmation showing the item name), and a slide-up modal used for both *Post New Notice* and *Edit Notice*.
+- **Config (`src/config/firebaseConfig.ts`):** Firebase initialisation and the exported `db` instance.
 
-2. Start the app
+## Project structure
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── app/
+│   ├── _layout.tsx        # Root Stack layout (header hidden)
+│   └── index.tsx          # Main screen (list, filters, add/edit modal)
+├── config/
+│   └── firebaseConfig.ts  # Firebase init & Firestore export
+└── services/
+    └── itemService.ts     # Firestore CRUD functions
+Output_Screens/            # Screenshots of the running app and Firestore console
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+`config/` and `services/` live in `src/` (not `src/app/`) because every file inside `src/app/` is treated as a route by Expo Router.
 
-### Other setup steps
+## Run it
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install
+npx expo start
+```
 
-## Learn more
+Open in Expo Go (Android/iOS) or an emulator.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Notes
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Firestore is in **test mode** (open read/write for 30 days) for the lab. A production app needs Firebase Authentication and proper Firestore security rules.
